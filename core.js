@@ -84,7 +84,7 @@ const W = (() => {
   }
 
   function parents(box) {
-    [[groom, '신랑', '아들'], [bride, '신부', '딸']].forEach(([p, title, child]) => {
+    [[groom, '신랑', '장남'], [bride, '신부', '장녀']].forEach(([p, title, child]) => {
       const row = el('p');
       const lead = el('span');
       const list = { host: [[p.host]], none: [] }[p.family] || [[p.father, p.fatherDeceased], [p.mother, p.motherDeceased]];
