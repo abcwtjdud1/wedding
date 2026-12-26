@@ -39,7 +39,7 @@ const CONFIG = {
   },
   "greeting": {
     "title": "초대합니다",
-    "content": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다."
+    "content": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다.\n\n* * *\n\n[양해의 말씀]\n스몰 웨딩인 관계로\n화환 대신 사랑만 받고 싶습니다"
   },
   "story": {
     "title": "우리의 이야기",
@@ -92,21 +92,21 @@ const CONFIG = {
     "description": "2027년 2월 27일 토요일 오전 11시, 드마리스 부천점"
   },
   "images": {
-    "hero": "images/hero/1.jpg?v=my402rv0",
-    "groom": "images/hero/1.jpg?v=my402rv0",
-    "bride": "images/hero/1.jpg?v=my402rv0",
-    "location": "images/location/1.jpg?v=my402rv0",
+    "hero": "images/hero/1.jpg?v=my40xqp3",
+    "groom": "images/hero/1.jpg?v=my40xqp3",
+    "bride": "images/hero/1.jpg?v=my40xqp3",
+    "location": "images/location/1.jpg?v=my40xqp3",
     "story": [
-      "images/story/1.jpg?v=my402rv0"
+      "images/story/1.jpg?v=my40xqp3"
     ],
     "gallery": [
-      "images/gallery/1.jpg?v=my402rv0",
-      "images/gallery/2.jpg?v=my402rv0",
-      "images/gallery/3.jpg?v=my402rv0",
-      "images/gallery/4.jpg?v=my402rv0",
-      "images/gallery/5.jpg?v=my402rv0",
-      "images/gallery/6.jpg?v=my402rv0",
-      "images/gallery/7.jpg?v=my402rv0"
+      "images/gallery/1.jpg?v=my40xqp3",
+      "images/gallery/2.jpg?v=my40xqp3",
+      "images/gallery/3.jpg?v=my40xqp3",
+      "images/gallery/4.jpg?v=my40xqp3",
+      "images/gallery/5.jpg?v=my40xqp3",
+      "images/gallery/6.jpg?v=my40xqp3",
+      "images/gallery/7.jpg?v=my40xqp3"
     ]
   }
 };

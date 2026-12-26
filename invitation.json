@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": "my402rv0",
+  "revision": "my40xqp3",
   "form": {
     "design": "snow",
     "theme": "b",
@@ -38,7 +38,7 @@
     "mapKakao": "",
     "mapNaver": "",
     "greetingTitle": "초대합니다",
-    "greeting": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다.",
+    "greeting": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다.\n\n* * *\n\n[양해의 말씀]\n스몰 웨딩인 관계로\n화환 대신 사랑만 받고 싶습니다",
     "storyTitle": "우리의 이야기",
     "story": "17학번이 27학번이 되기까지",
     "accounts": {
