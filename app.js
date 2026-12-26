@@ -1,0 +1,15 @@
+W.fill();
+W.$('#album')?.append(...W.images.gallery.map((_, i) => W.photo(i)));
+const rand = (a, b) => a + Math.random() * (b - a);
+const flake = document.createElement('canvas');
+flake.width = flake.height = 48;
+const pen = flake.getContext('2d');
+const soft = pen.createRadialGradient(24, 24, 0, 24, 24, 23);
+soft.addColorStop(0, '#fff');
+soft.addColorStop(0.45, 'rgb(255 255 255 / .85)');
+soft.addColorStop(1, 'rgb(255 255 255 / 0)');
+pen.fillStyle = soft;
+pen.fillRect(0, 0, 48, 48);
+W.fall(W.$('#falling'), 60, () => { const size = Math.random() < 0.12 ? rand(10, 17) : rand(2.5, 7); return { img: flake, size, speed: 18 + size * 5, drift: rand(4, 14), sway: rand(6, 18), turn: 0, alpha: size > 9 ? rand(0.3, 0.6) : rand(0.6, 1), depth: 0.2 + size / 30 }; });
+W.openWhen((pause) => pause(200), W.$('#open'), 1.4);
+W.reveal();

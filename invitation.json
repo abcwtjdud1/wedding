@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "revision": "my402rv0",
+  "form": {
+    "design": "snow",
+    "theme": "b",
+    "accent": "",
+    "useCurtain": true,
+    "groom": {
+      "name": "방찬영",
+      "nameEn": "C. Young",
+      "father": "방석재",
+      "mother": "김미숙",
+      "fatherDeceased": false,
+      "motherDeceased": false,
+      "family": "parents",
+      "host": "",
+      "child": ""
+    },
+    "bride": {
+      "name": "조서영",
+      "nameEn": "S. Young",
+      "father": "조병황",
+      "mother": "김유미",
+      "fatherDeceased": false,
+      "motherDeceased": false,
+      "family": "parents",
+      "host": "",
+      "child": ""
+    },
+    "deceasedMark": "hanja",
+    "date": "2027-02-27",
+    "time": "11:00",
+    "venue": "드마리스 부천점",
+    "hall": "리파인빌 3층 베네홀",
+    "address": "경기 부천시 원미구 길주로 71 3층",
+    "tel": "032-323-3888",
+    "mapKakao": "",
+    "mapNaver": "",
+    "greetingTitle": "초대합니다",
+    "greeting": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다.",
+    "storyTitle": "우리의 이야기",
+    "story": "17학번이 27학번이 되기까지",
+    "accounts": {
+      "groom": [
+        {
+          "role": "아버지",
+          "name": "방석재",
+          "bank": "농협",
+          "number": "71602336112"
+        },
+        {
+          "role": "어머니",
+          "name": "김미숙",
+          "bank": "농협",
+          "number": "3560740272513"
+        },
+        {
+          "role": "신랑",
+          "name": "방찬영",
+          "bank": "국민",
+          "number": "59280204116646"
+        }
+      ],
+      "bride": [
+        {
+          "role": "아버지",
+          "name": "조병황",
+          "bank": "국민",
+          "number": "837210570544"
+        },
+        {
+          "role": "어머니",
+          "name": "김유미",
+          "bank": "신한",
+          "number": "110018887752"
+        },
+        {
+          "role": "신부",
+          "name": "조서영",
+          "bank": "토스",
+          "number": "100109950897"
+        }
+      ]
+    },
+    "metaTitle": "",
+    "metaDesc": ""
+  }
+}
