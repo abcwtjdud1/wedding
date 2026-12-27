@@ -97,7 +97,7 @@ const CONFIG = {
     "bride": "images/hero/1.jpg?v=my40xqp3",
     "location": [
       "images/location/1.jpg?v=my40xqp3",
-      "images/location/2.jpg?v=my40xqp3"
+      "images/location/2.png?v=my40xqp3"
       ],
     "story": [
       "images/story/1.jpg?v=my40xqp3"
