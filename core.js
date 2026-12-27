@@ -178,15 +178,21 @@ const W = (() => {
   }
   /** 약도: 글씨가 들어간 경우가 많아 자르지 않고 통째로 보여준다 */
   function placePhoto() {
-    const btn = el('button', 'map-photo');
-    btn.type = 'button';
-    btn.setAttribute('aria-label', '약도 크게 보기');
-    const img = el('img');
-    img.src = images.location;
-    img.alt = `${wedding.venue} 약도`;
-    btn.append(img);
-    btn.onclick = () => openPhoto([images.location], 0, '약도');
-    return btn;
+    const list = Array.isArray(images.location) ? images.location : (images.location ? [images.location] : []);
+    const frag = document.createDocumentFragment();
+    list.forEach((src, i) => {
+      const btn = el('button', 'map-photo');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `약도 ${i + 1} 크게 보기`);
+      if (i > 0) btn.style.marginTop = '12px';
+      const img = el('img');
+      img.src = src;
+      img.alt = `${wedding.venue} 안내 ${i + 1}`;
+      btn.append(img);
+      btn.onclick = () => openPhoto(list, i, '약도');
+      frag.append(btn);
+    });
+    return frag;
   }
 
   function saveCalendar() {
@@ -267,14 +273,15 @@ const W = (() => {
     document.documentElement.style.setProperty('--fit', Math.min(1, 6.6 / (a + b)));
     document.documentElement.style.setProperty('--fit-one', Math.min(1, 3.6 / Math.max(a, b)));
     // 비워 둔 항목은 칸째로 없앤다
+    const placeList = Array.isArray(images.location) ? images.location : (images.location ? [images.location] : []);
     const has = {
       greeting: greeting.content, story: story.content || images.story.length, gallery: images.gallery.length,
-      place: images.location, tel: wedding.tel, accounts: accounts.groom.length || accounts.bride.length,
+      place: placeList.length, tel: wedding.tel, accounts: accounts.groom.length || accounts.bride.length,
     };
     $$('[data-if]').forEach((n) => { if (!has[n.dataset.if]) n.remove(); });
     $$('[data-t]').forEach((n) => { if (text[n.dataset.t]) n.textContent = text[n.dataset.t]; else n.remove(); });
     $$('[data-story-photos]').forEach((n) => (images.story.length ? n.append(...images.story.map((_, i) => photo(i, '', images.story))) : n.remove()));
-    $$('[data-place-photo]').forEach((n) => (images.location ? n.append(placePhoto()) : n.remove()));
+    $$('[data-place-photo]').forEach((n) => (placeList.length ? n.append(placePhoto()) : n.remove()));
     $$('[data-hero]').forEach((n) => { n.src = images.hero; });
     $$('[data-parents]').forEach(parents);
     $$('[data-calendar]').forEach(calendar);
