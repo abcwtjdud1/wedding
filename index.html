@@ -32,7 +32,7 @@
     <section class="greet" data-in><i class="flake" aria-hidden="true"></i><h2 data-t="greetingTitle"></h2><p data-t="greeting"></p><div class="parents" data-parents></div></section>
     <section class="story" data-if="story" data-in><h2 data-t="storyTitle"></h2><div class="duo" data-story-photos></div><p data-t="story"></p></section>
     <section class="photos" data-if="gallery"><h2>어느 맑은 날의 우리</h2><div class="album" id="album"></div></section>
-    <section class="when" data-in><i class="flake" aria-hidden="true"></i><h2>예식 날짜</h2><p class="day"><strong data-t="date"></strong><span data-t="time"></span></p><div data-calendar></div><p class="left" data-t="ddayLine"></p><button class="btn" type="button" data-save>내 캘린더에 저장</button></section>
+    <section class="when" data-in><i class="flake" aria-hidden="true"></i><h2>예식 날짜</h2><p class="day"><strong data-t="date"></strong><span data-t="time"></span></p><div data-calendar></div><p class="left" data-t="ddayLine"></p><button class="btn" type="button" data-save>내 캘린더에 저장</button></section><div style="margin-top: 10px;"><button class="btn" type="button" id="rsvpOpen">참석 여부 전달</button></div>
     <section class="where" data-in><h2>오시는 길</h2><p class="venue"><strong data-t="venue"></strong><span data-t="hall"></span></p><p data-t="address"></p><p data-t="tel"></p><div class="map" data-place-photo></div><div class="row"><a class="btn" data-map="kakao">카카오맵</a><a class="btn" data-map="naver">네이버지도</a><button class="btn" type="button" data-copy-address>주소 복사</button></div></section>
     <section class="gift" data-if="accounts" data-in><h2>마음 전하실 곳</h2><details><summary>신랑측 계좌</summary><div data-accounts="groom"></div></details><details><summary>신부측 계좌</summary><div data-accounts="bride"></div></details></section>
     <footer><i class="flake" aria-hidden="true"></i><p><span data-t="groom"></span> &amp; <span data-t="bride"></span></p><p class="en" data-t="namesEn"></p></footer>
@@ -40,5 +40,175 @@
   <script src="config.js?v=2"></script>
   <script src="core.js?v=2"></script>
   <script src="app.js?v=my40xqp3"></script>
+  <style>
+    #rsvpDialog {
+      width: min(92vw, 380px);
+      border: none;
+      border-radius: 14px;
+      padding: 24px 20px;
+      background: #fff;
+      color: #222;
+      font-family: inherit;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    #rsvpDialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+    #rsvpDialog h3 { margin: 0 0 16px; font-size: 18px; text-align: center; }
+    #rsvpDialog .rsvp-field { margin-bottom: 14px; text-align: left; }
+    #rsvpDialog .rsvp-label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+    #rsvpDialog .rsvp-checks { display: flex; gap: 14px; flex-wrap: wrap; }
+    #rsvpDialog .rsvp-checks label { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; }
+    #rsvpDialog input[type="text"],
+    #rsvpDialog input[type="number"],
+    #rsvpDialog textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 10px;
+      border: 1px solid #d5d5d5;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    #rsvpDialog .rsvp-actions { display: flex; gap: 8px; margin-top: 18px; }
+    #rsvpDialog .rsvp-actions button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #d5d5d5;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #rsvpDialog #rsvpCancel { background: #f5f5f5; color: #333; }
+    #rsvpDialog #rsvpSubmit { background: #333; color: #fff; border-color: #333; }
+    #rsvpDialog #rsvpSubmit:disabled { opacity: 0.6; cursor: wait; }
+  </style>
+
+  <dialog id="rsvpDialog">
+    <h3>참석 여부 전달</h3>
+    <form id="rsvpForm">
+      <div class="rsvp-field">
+        <span class="rsvp-label">구분 (복수 선택 가능)</span>
+        <div class="rsvp-checks">
+          <label><input type="checkbox" name="side" value="신랑측"> 신랑측</label>
+          <label><input type="checkbox" name="side" value="신부측"> 신부측</label>
+        </div>
+      </div>
+
+      <div class="rsvp-field">
+        <label class="rsvp-label" for="rsvpName">성함</label>
+        <input type="text" id="rsvpName" name="name" placeholder="성함을 입력해 주세요">
+      </div>
+
+      <div class="rsvp-field">
+        <span class="rsvp-label">참석 여부</span>
+        <div class="rsvp-checks">
+          <label><input type="checkbox" name="attend" value="참석" data-single="attend"> 참석</label>
+          <label><input type="checkbox" name="attend" value="불참" data-single="attend"> 불참</label>
+        </div>
+      </div>
+
+      <div class="rsvp-field">
+        <label class="rsvp-label" for="rsvpCount">본인 포함 총 인원수</label>
+        <input type="number" id="rsvpCount" name="count" min="0" inputmode="numeric" placeholder="예: 2">
+      </div>
+
+      <div class="rsvp-field">
+        <span class="rsvp-label">식사 여부</span>
+        <div class="rsvp-checks">
+          <label><input type="checkbox" name="meal" value="예" data-single="meal"> 예</label>
+          <label><input type="checkbox" name="meal" value="아니오" data-single="meal"> 아니오</label>
+          <label><input type="checkbox" name="meal" value="미정" data-single="meal"> 미정</label>
+        </div>
+      </div>
+
+      <div class="rsvp-field">
+        <label class="rsvp-label" for="rsvpMsg">전달 메시지</label>
+        <textarea id="rsvpMsg" name="message" rows="3" placeholder="축하 메시지나 전달 사항을 남겨주세요"></textarea>
+      </div>
+
+      <div class="rsvp-actions">
+        <button type="button" id="rsvpCancel">닫기</button>
+        <button type="submit" id="rsvpSubmit">전달하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const RSVP_URL = 'https://script.google.com/macros/s/AKfycbxSjhB-2Dr927xMUVE9EmOyAaXUQCli9e4CGnW8jT15DxelnD8CiIiVdrR10eJEGYLgHQ/exec';
+      const dialog = document.getElementById('rsvpDialog');
+      const form = document.getElementById('rsvpForm');
+      const openBtn = document.getElementById('rsvpOpen');
+      const cancelBtn = document.getElementById('rsvpCancel');
+      const submitBtn = document.getElementById('rsvpSubmit');
+
+      if (!dialog || !form || !openBtn) return;
+
+      const showToast = (msg) => {
+        const t = document.querySelector('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' }));
+        t.setAttribute('role', 'status');
+        t.textContent = msg;
+        requestAnimationFrame(() => t.classList.add('on'));
+        clearTimeout(window.__rsvpToastTimer);
+        window.__rsvpToastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+      };
+
+      // 참석 여부, 식사 여부는 1개만 선택되되 다시 누르면 해제 가능하도록 처리
+      form.querySelectorAll('input[data-single]').forEach((box) => {
+        box.addEventListener('change', () => {
+          if (box.checked) {
+            form.querySelectorAll(`input[data-single="${box.dataset.single}"]`).forEach((other) => {
+              if (other !== box) other.checked = false;
+            });
+          }
+        });
+      });
+
+      openBtn.addEventListener('click', () => dialog.showModal());
+      cancelBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!RSVP_URL.startsWith('https://')) {
+          showToast('구글 시트 연동 URL이 설정되지 않았습니다');
+          return;
+        }
+
+        const sides = [...form.querySelectorAll('input[name="side"]:checked')].map((el) => el.value).join(', ');
+        const attend = form.querySelector('input[name="attend"]:checked')?.value || '';
+        const meal = form.querySelector('input[name="meal"]:checked')?.value || '';
+
+        const payload = {
+          side: sides,
+          name: form.name.value.trim(),
+          attend,
+          count: form.count.value.trim(),
+          meal,
+          message: form.message.value.trim()
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중...';
+
+        try {
+          await fetch(RSVP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          form.reset();
+          dialog.close();
+          showToast('참석 의사가 전달되었어요');
+        } catch {
+          showToast('전송에 실패했어요. 다시 시도해 주세요');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '전달하기';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
